@@ -1,0 +1,48 @@
+name: Verify N=7 Certificates, Tests & Lean 4.36.0
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python3 -m pip install --upgrade pytest
+
+      - name: Rebuild N=7 graph & flag-product tables from C source and diff
+        run: |
+          gcc -O3 -Wall -Wextra -Werror src/n7_table_builder.c -o /tmp/n7_table_builder
+          mkdir -p /tmp/n7_chk
+          /tmp/n7_table_builder /tmp/n7_chk
+          diff -q data/n7_ramsey_dens.tsv /tmp/n7_chk/n7_ramsey_dens.tsv
+          diff -q data/n7_flag_tables.txt /tmp/n7_chk/n7_flag_tables.txt
+
+      - name: Run AST-pure zero-float exact rational verifier
+        run: python3 src/verify_zero_float.py .
+
+      - name: Run independent 80-digit replicator & adversarial tamper suite
+        run: pytest -v -W error tests/test_adversarial.py
+
+      - name: Install Lean 4.36.0 via elan and verify standalone Init-only proofs
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean -DwarningAsError=true lean/RamseyK7Cascade.lean > /tmp/lean_out.txt
+          cat /tmp/lean_out.txt
+          if grep -E "sorryAx|ofReduceBool" /tmp/lean_out.txt; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi

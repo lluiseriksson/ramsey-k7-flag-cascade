@@ -1,0 +1,696 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={Sharp N=7 Flag-Algebra Certificates and an Exponent-Preserving Neighborhood Cascade for the Ramsey Multiplicities of K7 and K8},
+  pdfauthor={Lluis Eriksson}
+}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\EE}{\mathbb{E}}
+
+\title{\textbf{Sharp $N=7$ Flag-Algebra Certificates and an Exponent-Preserving Neighborhood Cascade for the Ramsey Multiplicities of $K_7$ and $K_8$}}
+
+\author{Llu\'is Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $c_t := \lim_{n\to\infty} \min \bigl(k_t(G)/\binom{n}{t}\bigr)$ denote the Ramsey multiplicity constant of the $t$-clique $K_t$ (with $C_{89d} = c_7$), and more generally let $F_{k,\ell}(\gamma) := \inf_W \bigl(R_k(W) + \gamma B_\ell(W)\bigr)$ denote the weighted asymmetric red-$K_k$ / blue-$K_\ell$ clique-density infimum over symmetric measurable graphons $W : [0,1]^2 \to [0,1]$. The strongest prior lower bound on $K_7$, $C_{89d} \ge 1.69556 \times 10^{-9}$ (R\"ohrig, December 2026), derived $F_{5,7}(1) \ge 2.0131 \times 10^{-6}$ by recycling $K_5$ flag vectors on all $12{,}346$ eight-vertex graphs and combining with Pinho's six-clique bound $c_6 \ge 8280981029/250000000000000$ via an equal-exponent neighborhood recursion.
+
+We establish four quantitative and structural results using thirteen manifestly positive-semidefinite (PSD) exact integer sum-of-squares (SOS) flag-algebra certificates on only the $1{,}044$ unlabeled seven-vertex graphs ($39$ ordered-root blocks, $12\times$ smaller than ambient eight) together with an \emph{exponent-preserving neighborhood recursion}:
+\begin{enumerate}
+  \item \textbf{Exponent-Preserving Neighborhood Recursion and Barrier Analysis:} Retaining distinct clique exponents $t^k$ and $(1-t)^k$ rather than degrading both to $m = \max(k,\ell)$, we prove for all $2 \le k \le \ell$ and $\gamma > 0$ that
+  \[
+    F_{k,\ell}(\gamma) \ge \inf_{t \in [0,1]} \Bigl[ t^k F_{k-1,\ell}\bigl(\gamma t^{\ell-k}\bigr) + (1-t)^k F_{k,\ell-1}\bigl(\gamma (1-t)^{\ell-k}\bigr) \Bigr],
+  \]
+  establish a general $s$-vertex common-neighborhood embedding lemma, and show that a natural linear two-vertex four-part ansatz over $(N_{RR}, N_{RB}, N_{BR}, N_{BB})$ cannot exceed $1.32 \times 10^{-9}$ (less than one quarter of our one-vertex bound).
+  \item \textbf{Direct $N=7$ Frontier and Improved Conditional Bound on $C_{89d}$:} We certify $F_{5,7}(1) \ge 14554831/10^{12}$ ($7.230\times$ R\"ohrig's bound), $F_{5,7}(267/500) \ge 779767/10^{11}$, and the Ramsey--Tur\'an plateau $F_{5,7}(2) \ge 26244875/10^{12}$. Combining the certified concave chord of $F_{5,7}$ with Pinho's $c_6$ input in the exponent-preserving recursion yields $F_{6,7}(1) \ge 33887191/10^{14}$ and
+  \[
+    C_{89d} = c_7 \ge \frac{52948735}{10^{16}} \approx 5.2948735 \times 10^{-9} \qquad (> 3.122 \times 1.695565 \times 10^{-9}).
+  \]
+  \item \textbf{Self-Contained Ambient-Seven Bound on $C_{89d}$:} Exploiting the certified concave excess of $F_{6,6}(\beta)$ over $\beta c_6^{(N=7)}$ ($+34.4\%$ at $\beta = 1/2$, grounded in our exact bound $\inf_{R_6=0} B_6 \ge 31957750/10^{12}$), we prove without external six-clique inputs that $F_{6,7}(1) \ge 30260485/10^{14}$ and $C_{89d} \ge 47282007/10^{16} \approx 4.7282007 \times 10^{-9}$ ($2.788\times$ R\"ohrig's bound, and $+15.30\%$ strictly above the equal-exponent H\"older bound on the identical $N=7$ algebra).
+  \item \textbf{Homogeneous Cascade and Explicit Lower Bounds on $c_8$:} We prove that $F_{2,\ell}(\gamma) = \gamma$ holds \emph{exactly} on $[0, 1/\binom{\ell}{2}]$ via the elementary union bound; consequently, for every $\ell \ge 4$, the exponent-preserving recursion replaces the $F_{2,\ell}(1)$ factor at $k=3$ by $1$ without invoking extremal clique-density theorems. Seeded with our exact $N=7$ certificates ($F_{3,7}, F_{4,7}, F_{5,7}$) and $C_{89d}$, this yields explicit certified rational lower bounds on $c_8$:
+  \begin{align*}
+    c_8 &\ge \frac{12317685}{10^{20}} \approx 1.2317685 \times 10^{-13} \qquad (\text{conditional on Pinho's } c_6), \\
+    c_8 &\ge \frac{11407852}{10^{20}} \approx 1.1407852 \times 10^{-13} \qquad (\text{self-contained from } N=7),
+  \end{align*}
+  compared with de Caen's bound $1/\binom{1869}{7} \approx 6.40 \times 10^{-20}$ and a $+7.5\%$ gain over the Bollob\'as-seeded equal-exponent cascade ($1.1458 \times 10^{-13}$).
+\end{enumerate}
+All $13$ manifestly PSD integer certificates ($Q_b = R_b^\top R_b / 10^{16}$) pass an AST-pure zero-float Python verifier (\texttt{PASS\_ZERO\_FLOAT}), an independent $80$-digit rank-$1$ replay replicator, and an $11$-test adversarial tamper suite (\texttt{pytest -v -W error}). All SOS positivity identities, averaging bridges, universal inductive convexity inequalities, and every cascade deduction for both $C_{89d}$ and $c_8$ are formally machine-checked in standalone \texttt{Init}-only Lean~4.36.0 (\texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero Mathlib).
+\end{abstract}
+
+\section{Introduction and State of the Art}
+\label{sec:intro}
+
+For an integer $t \ge 3$, the \emph{Ramsey multiplicity constant} $c_t$ is the asymptotic minimum fraction of monochromatic $t$-cliques in any $2$-edge-coloring of the complete graph $K_n$:
+\begin{equation}
+  c_t := \lim_{n \to \infty} \min_{\chi : E(K_n) \to \{\mathrm{R},\mathrm{B}\}} \frac{k_t(\chi)}{\binom{n}{t}},
+\end{equation}
+where $k_t(\chi)$ counts the $t$-element subsets of $V(K_n)$ whose $\binom{t}{2}$ edges all receive the same color. Equivalently, in the language of symmetric measurable graphons $W : [0,1]^2 \to [0,1]$ \cite{Lovasz2012}, define the red and blue $k$-clique densities by
+\begin{align}
+  R_k(W) &:= \int_{[0,1]^k} \prod_{1 \le i < j \le k} W(x_i, x_j)\, dx_1 \cdots dx_k, \\
+  B_k(W) &:= \int_{[0,1]^k} \prod_{1 \le i < j \le k} \bigl(1 - W(x_i, x_j)\bigr)\, dx_1 \cdots dx_k,
+\end{align}
+and the weighted asymmetric Ramsey multiplicity infimum by
+\begin{equation}
+  F_{k,\ell}(\gamma) := \inf_{W} \bigl(R_k(W) + \gamma B_\ell(W)\bigr), \qquad F_{k,\ell} := F_{k,\ell}(1), \qquad c_t = F_{t,t}(1).
+\end{equation}
+Goodman \cite{Goodman1959} proved $c_3 = 1/4$, matching the uniform random coloring $W \equiv 1/2$. Erd\H{o}s \cite{Erdos1962} conjectured that $c_t = 2^{1-\binom{t}{2}}$ for all $t \ge 3$, which Thomason \cite{Thomason1989} disproved for all $t \ge 4$. For $t=7$ (cataloged as constant $C_{89d}$ in Tao's \texttt{optimizationproblems} repository \cite{TaoOpt}), the uniform coloring yields $C_{89d} \le 2^{-20} \approx 9.5367 \times 10^{-7}$, and a sequence of structured Cayley and switched step-graphon constructions \cite{JST1996,Franek2002,DFL2012,Dem2026,VH2026b,Pinho2026UB} has tightened the certified upper bound to $0.661372438711 \cdot 2^{-20} \approx 6.3073 \times 10^{-7}$.
+
+Certified \emph{lower} bounds on $c_t$ for $t \ge 6$ are far scarcer because direct flag-algebra semidefinite programs (SDPs) grow rapidly with ambient vertex count $N$. Classic Ramsey-number averaging via $R(7,7) \le 924$ \cite{ES1935} gave $C_{89d} \ge 1/\binom{924}{7} \approx 8.97 \times 10^{-18}$, and de Caen's Tur\'an-covering inequality \cite{deCaen1983} with $R(7,7) \le 540$ \cite{Rad2026} gave $1/\binom{539}{6} \approx 3.02 \times 10^{-14}$ (and for $K_8$, $R(8,8) \le 1870$ \cite{Rad2026} yields $c_8 \ge 1/\binom{1869}{7} \approx 6.40 \times 10^{-20}$). Asymptotically, Conlon \cite{Conlon2012} established $c_t \ge C^{-(1+o(1))t^2}$ with $C \approx 2.18$, improving Erd\H{o}s's base $4$. Recently, Pinho \cite{Pin89c} certified the ambient-eight flag-algebra six-clique bound $c_6 \ge 8280981029/250000000000000 \approx 3.312392 \times 10^{-5}$ (independently replayed on all $12{,}346$ eight-vertex graphs by Canli). Building on this input, R\"ohrig \cite{Roe89d} raised the $K_7$ lower bound by five orders of magnitude to $C_{89d} \ge 1.69556 \times 10^{-9}$ by rounding the $K_5$ flag vectors of Parczyk--Pokutta--Spiegel--Szab\'o \cite{PPSS2024} on $12{,}346$ eight-vertex graphs to obtain $R_5 + 98.2563\, B_7 \ge 1.9779979 \times 10^{-4}$, hence $F_{5,7} \ge 2.0131 \times 10^{-6}$, and feeding $(F_{5,7}, c_6)$ into an equal-exponent one-vertex neighborhood recursion.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of certified bounds on $F_{6,7}$, $C_{89d} = c_7$, and $c_8$. All lower bounds established in this work are exact rational numbers verified in zero-float arithmetic and standalone \texttt{Init}-only Lean~4.36.0.}
+\label{tab:overview}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Reference / Method & Ambient $N$ / Input & Ext.\ $c_6$? & $C_{89d} = c_7$ Bound & $c_8$ Bound \\
+\midrule
+Erd\H{o}s--Szekeres \cite{ES1935} & Ramsey averaging & No & $\ge 8.97 \times 10^{-18}$ & $\ge 1.24 \times 10^{-23}$ \\
+de Caen \cite{deCaen1983} + \cite{Rad2026} & $R(7,7)\le 540$; $R(8,8)\le 1870$ & No & $\ge 3.02 \times 10^{-14}$ & $\ge 6.40 \times 10^{-20}$ \\
+R\"ohrig \cite{Roe89d} + \cite{Pin89c} & $N=8$ ($12{,}346$ graphs) & Yes (\cite{Pin89c}) & $\ge 1.69556 \times 10^{-9}$ & --- \\
+\midrule
+\textbf{This work (Direct nbhd)} & $N=7$ ($1{,}044$ graphs) & Yes (\cite{Pin89c}) & $\ge 2.54992 \times 10^{-9}$ & --- \\
+\textbf{This work (Self, equal-exp)} & $N=7$ ($1{,}044$ graphs) & \textbf{No} & $\ge 4.10061 \times 10^{-9}$ & $\ge 1.06321 \times 10^{-13}$ \\
+\textbf{This work (Self, exp-pres.)} & $N=7$ ($1{,}044$ graphs) & \textbf{No} & $\ge 4.72820 \times 10^{-9}$ & $\ge \mathbf{1.14079 \times 10^{-13}}$ \\
+\textbf{This work (Cond., equal-exp)} & $N=7$ ($1{,}044$ graphs) & Yes (\cite{Pin89c}) & $\ge 5.28568 \times 10^{-9}$ & $\ge 1.14579 \times 10^{-13}$ \\
+\textbf{This work (Cond., exp-pres.)} & $N=7$ ($1{,}044$ graphs) & Yes (\cite{Pin89c}) & $\ge \mathbf{5.29487 \times 10^{-9}}$ & $\ge \mathbf{1.23177 \times 10^{-13}}$ \\
+\midrule
+Best Upper Bound (\cite{Pinho2026UB} / $2^{-27}$) & Step / Random & --- & $\le 6.3073 \times 10^{-7}$ & $\le 7.4506 \times 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Two bottlenecks identified and resolved.}
+Inspecting \cite{Roe89d} reveals two distinct sources of slack:
+\begin{enumerate}
+  \item \emph{Suboptimal recycling of $c_5$ vectors for $F_{5,7}$:} Because the vectors of \cite{PPSS2024} were optimized for $R_5 + B_5$ rather than $R_5 + \gamma B_7$, they carried a penalty multiplier $\gamma = 98.2563$; dividing by $\gamma$ lost nearly two orders of magnitude relative to direct optimization. Solving the dedicated $F_{5,7}(\gamma)$ flag-algebra SDP directly at ambient $N=7$ ($1{,}044$ graphs, $39$ PSD blocks) immediately lifts $F_{5,7}(1)$ by $7.230\times$ to $1.45548 \times 10^{-5}$.
+  \item \emph{Loss of clique-exponent asymmetry in neighborhood recursion:} The standard recursion $F_{k,\ell} \ge \min_{t \in [0,1]}(a t^m + b (1-t)^m)$ with $m = \max(k,\ell)$ discards a factor of $t^{\ell-k}$ on $R_{k-1}(N_R)$ and $(1-t)^{\ell-k}$ on $R_k(N_B)$. Retaining exact exponents yields $t^k F_{k-1,\ell}(\gamma t^{\ell-k}) + (1-t)^k F_{k,\ell-1}(\gamma(1-t)^{\ell-k})$, which simultaneously (i) sharpens the conditional $C_{89d}$ bound via the concave chord of $F_{5,7}$, (ii) lifts the self-contained $N=7$ bound by $+15.30\%$ via the strong concavity of $F_{6,6}(\beta)$, and (iii) replaces the base factor $F_{2,\ell}(1)$ by $1$ at $k=3$, giving a $+7.5\%$ gain over the Bollob\'as-seeded equal-exponent cascade on $c_8$.
+\end{enumerate}
+
+\section{Exponent-Preserving Neighborhood Recursion and Structural Analysis}
+\label{sec:recursion}
+
+We begin by recording the elementary convex-analytic properties of the asymmetric frontier $\gamma \mapsto F_{k,\ell}(\gamma)$.
+
+\begin{lemma}[Analytical Structure of $F_{k,\ell}(\gamma)$]
+\label{lem:analytic}
+For all integers $k, \ell \ge 2$, the function $F_{k,\ell} : [0,\infty) \to [0,1]$ satisfies:
+\begin{enumerate}
+  \item \emph{Monotonicity, concavity, and origin value:} $F_{k,\ell}(0) = 0$, and $F_{k,\ell}$ is nondecreasing, concave, and continuous on $[0,\infty)$.
+  \item \emph{Color-swap duality:} $F_{k,\ell}(\gamma) = \gamma F_{\ell,k}(1/\gamma)$ for all $\gamma > 0$.
+  \item \emph{Piecewise linear and chord lower bounds:} If $0 < \beta_0 < \beta_1$ and $F_{k,\ell}(\beta_i) \ge L_i$ ($i \in \{0,1\}$), then
+  \begin{align}
+    F_{k,\ell}(u) &\ge \frac{u}{\beta_0}\, L_0 \qquad (0 \le u \le \beta_0), \label{eq:chord-left}\\
+    F_{k,\ell}(u) &\ge L_0 + \frac{L_1 - L_0}{\beta_1 - \beta_0}(u - \beta_0) \qquad (\beta_0 \le u \le \beta_1), \label{eq:chord-mid}\\
+    F_{k,\ell}(u) &\ge L_0 \qquad (u \ge \beta_0). \label{eq:monotone-right}
+  \end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each fixed graphon $W$, the map $\gamma \mapsto R_k(W) + \gamma B_\ell(W)$ is affine with nonnegative slope $B_\ell(W) \ge 0$ and nonnegative intercept $R_k(W) \ge 0$. As the pointwise infimum of a family of nondecreasing affine functions bounded below by $0$, $F_{k,\ell}$ is nondecreasing and concave on $[0,\infty)$ (hence continuous on $(0,\infty)$). Testing the constant graphon $W \equiv 0$ gives $R_k(0) = 0$ and $B_\ell(0) = 1$, so $0 \le F_{k,\ell}(\gamma) \le \gamma$ for all $\gamma \ge 0$, proving $F_{k,\ell}(0) = 0$ and right-continuity at $0$. For duality, replacing $W$ by $1 - W$ exchanges $R_k$ with $B_k$ and $B_\ell$ with $R_\ell$, so $R_k(1-W) + \gamma B_\ell(1-W) = \gamma (R_\ell(W) + \gamma^{-1} B_k(W))$, yielding $F_{k,\ell}(\gamma) = \gamma F_{\ell,k}(1/\gamma)$. Finally, concavity on $[0,\beta_0]$ with $F_{k,\ell}(0)=0$ gives $F_{k,\ell}(u) \ge (1 - u/\beta_0)F_{k,\ell}(0) + (u/\beta_0)F_{k,\ell}(\beta_0) \ge (u/\beta_0)L_0$, concavity on $[\beta_0,\beta_1]$ yields \eqref{eq:chord-mid}, and monotonicity yields \eqref{eq:monotone-right}.
+\end{proof}
+
+Now let $W : [0,1]^2 \to [0,1]$ be a symmetric measurable graphon. For each $x \in [0,1]$, define its red degree $t(x) := \int_0^1 W(x, y)\, dy \in [0,1]$ and blue degree $1 - t(x) = \int_0^1 (1 - W(x, y))\, dy$. Whenever $t(x) > 0$, define the normalized red-neighborhood probability measure $\mu_{R,x}(dy) := t(x)^{-1} W(x, y)\, dy$ on $[0,1]$, which turns $([0,1], \mu_{R,x}, W)$ into a probability-space graphon (whose clique densities equal those of the Lebesgue-measure graphon $W \circ (F_{\mu_{R,x}}^{-1} \times F_{\mu_{R,x}}^{-1})$ on $[0,1]^2$ via the quantile pushforward of $\mu_{R,x}$ \cite{Lovasz2012}, so its infimum over $R_k + \gamma B_\ell$ coincides with $F_{k,\ell}(\gamma)$) with red and blue $r$-clique densities
+\begin{equation}
+  R_r(N_R(x)) := \frac{1}{t(x)^r} \int_{[0,1]^r} \left(\prod_{i=1}^r W(x, y_i)\right) \left(\prod_{1 \le i < j \le r} W(y_i, y_j)\right) dy_1 \cdots dy_r,
+\end{equation}
+and analogously for $B_r(N_R(x))$, $R_r(N_B(x))$, and $B_r(N_B(x))$ with $1 - W(x, y_i)$ and $1 - t(x)$ whenever $1 - t(x) > 0$. By convention, $t(x)^r R_r(N_R(x)) := 0$ when $t(x) = 0$.
+
+\begin{lemma}[Exact Clique-Degree Moment Inequality]
+\label{lem:clique-moment}
+For every graphon $W : [0,1]^2 \to [0,1]$ and every integer $m \ge 2$,
+\begin{align}
+  \int_0^1 \Bigl[ t(x)^m R_{m-1}\bigl(N_R(x)\bigr) + \bigl(1 - t(x)\bigr)^m R_m\bigl(N_B(x)\bigr) \Bigr]\, dx &\le R_m(W), \label{eq:red-moment}\\
+  \int_0^1 \Bigl[ t(x)^m B_m\bigl(N_R(x)\bigr) + \bigl(1 - t(x)\bigr)^m B_{m-1}\bigl(N_B(x)\bigr) \Bigr]\, dx &\le B_m(W). \label{eq:blue-moment}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By color swap $W \mapsto 1 - W$, \eqref{eq:blue-moment} follows from \eqref{eq:red-moment}. Expanding the first term of \eqref{eq:red-moment} via $t(x) = \int_0^1 W(x, z)\, dz$ and writing $y_m := x$, Fubini's theorem and vertex symmetry of $K_m$ give
+\begin{equation}
+  \int_0^1 t(x)^m R_{m-1}(N_R(x))\, dx
+  = \int_{[0,1]^m} \left(\prod_{1 \le i < j \le m} W(y_i, y_j)\right) \left(\frac{1}{m} \sum_{i=1}^m t(y_i)\right) dy_1 \cdots dy_m.
+\end{equation}
+For the second term of \eqref{eq:red-moment},
+\begin{equation}
+  \int_0^1 (1 - t(x))^m R_m(N_B(x))\, dx
+  = \int_{[0,1]^m} \left(\prod_{1 \le i < j \le m} W(y_i, y_j)\right) \left(\int_0^1 \prod_{i=1}^m \bigl(1 - W(x, y_i)\bigr)\, dx\right) dy_1 \cdots dy_m.
+\end{equation}
+Since $0 \le 1 - W(x, y_i) \le 1$ pointwise, for every $j \in \{1,\dots,m\}$ we have $\prod_{i=1}^m (1 - W(x, y_i)) \le 1 - W(x, y_j)$. Integrating over $x \in [0,1]$ yields $\int_0^1 \prod_{i=1}^m (1 - W(x, y_i))\, dx \le 1 - t(y_j)$ for each $j$, and averaging over $j = 1,\dots,m$ gives
+\begin{equation}
+  \frac{1}{m} \sum_{i=1}^m t(y_i) + \int_0^1 \prod_{i=1}^m \bigl(1 - W(x, y_i)\bigr)\, dx
+  \le \frac{1}{m} \sum_{i=1}^m t(y_i) + \frac{1}{m} \sum_{i=1}^m \bigl(1 - t(y_i)\bigr) = 1.
+\end{equation}
+Multiplying by $\prod_{1 \le i < j \le m} W(y_i, y_j) \ge 0$ and integrating over $[0,1]^m$ proves \eqref{eq:red-moment}.
+\end{proof}
+
+\begin{theorem}[Exponent-Preserving Neighborhood Recursion]
+\label{thm:exp-preserving}
+For all integers $2 \le k \le \ell$ and every weight $\gamma > 0$,
+\begin{equation}
+  \label{eq:exp-preserving}
+  F_{k,\ell}(\gamma) \ge \inf_{t \in [0,1]} \Bigl[ t^k F_{k-1,\ell}\bigl(\gamma t^{\ell-k}\bigr) + (1-t)^k F_{k,\ell-1}\bigl(\gamma (1-t)^{\ell-k}\bigr) \Bigr].
+\end{equation}
+In particular, for $(k,\ell,\gamma) = (6,7,1)$,
+\begin{equation}
+  \label{eq:f67-exp}
+  F_{6,7}(1) \ge \inf_{t \in [0,1]} \Bigl[ t^6 F_{5,7}(t) + (1-t)^6 F_{6,6}(1-t) \Bigr],
+\end{equation}
+and for symmetric pairs $k = \ell = m \ge 3$ and $\gamma = 1$,
+\begin{equation}
+  \label{eq:cm-sym}
+  c_m = F_{m,m}(1) \ge \inf_{t \in [0,1]} \bigl(t^m + (1-t)^m\bigr) F_{m-1,m}(1) = \frac{1}{2^{m-1}}\, F_{m-1,m}(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:clique-moment} with $m = k$ to $R_k(W)$ and with $m = \ell$ to $\gamma B_\ell(W)$, and add the two inequalities:
+\begin{align}
+  R_k(W) + \gamma B_\ell(W)
+  &\ge \int_0^1 \Bigl[ t(x)^k \bigl(R_{k-1}(N_R(x)) + \gamma t(x)^{\ell-k} B_\ell(N_R(x))\bigr) \nonumber\\
+  &\qquad\quad + (1-t(x))^k \bigl(R_k(N_B(x)) + \gamma (1-t(x))^{\ell-k} B_{\ell-1}(N_B(x))\bigr) \Bigr]\, dx.
+\end{align}
+Because $([0,1], \mu_{R,x}, W)$ and $([0,1], \mu_{B,x}, W)$ are probability-space graphons whenever $t(x) > 0$ and $1 - t(x) > 0$ respectively, the two parenthesized expressions are bounded below pointwise by $F_{k-1,\ell}(\gamma t(x)^{\ell-k})$ and $F_{k,\ell-1}(\gamma(1-t(x))^{\ell-k})$ (and when $t(x)=0$ or $1-t(x)=0$, the corresponding term vanishes identically). Taking the infimum over $t(x) \in [0,1]$ and then over all graphons $W$ yields \eqref{eq:exp-preserving}. Setting $(k,\ell,\gamma)=(6,7,1)$ gives \eqref{eq:f67-exp}. For $k=\ell=m$ and $\gamma=1$, Lemma~\ref{lem:analytic}(2) gives $F_{m,m-1}(1) = F_{m-1,m}(1)$, and by convexity of $u \mapsto u^m$ on $[0,1]$ (Lemma~\ref{lem:tangent} at $t_0 = 1/2$), $t^m + (1-t)^m \ge 2 \cdot (1/2)^m = 2^{1-m}$, proving \eqref{eq:cm-sym}.
+\end{proof}
+
+\begin{remark}[Dominance over the equal-exponent H\"older formula]
+Substituting the linear relaxation $F_{r,s}(u) \ge \min(1, u)\, F_{r,s}(1)$ (Lemma~\ref{lem:analytic}(3) with $\beta_0=1$) into \eqref{eq:exp-preserving} at $\gamma=1$ recovers the equal-exponent bound
+\[
+  E_{\mathrm{eq}} := \min_{t \in [0,1]} \bigl(a t^\ell + b (1-t)^\ell\bigr) = \bigl(a^{-1/(\ell-1)} + b^{-1/(\ell-1)}\bigr)^{-(\ell-1)},
+  \quad a = F_{k-1,\ell}(1),\; b = F_{k,\ell-1}(1),
+\]
+used in \cite{Roe89d}. Since $t \mapsto a t^\ell + b(1-t)^\ell$ is strictly convex on $[0,1]$ (for $a,b>0$), it has a unique minimizer $t^* = (1 + (a/b)^{1/(\ell-1)})^{-1} \in (0,1)$. By continuity of $F_{k-1,\ell}$ and $F_{k,\ell-1}$ on $[0,1]$ (Lemma~\ref{lem:analytic}(1)), the infimum in \eqref{eq:exp-preserving} is attained at some $t_1 \in [0,1]$; if either $F_{k-1,\ell}((t^*)^{\ell-k}) > (t^*)^{\ell-k} a$ or $F_{k,\ell-1}((1-t^*)^{\ell-k}) > (1-t^*)^{\ell-k} b$ holds strictly at $t^*$, then \eqref{eq:exp-preserving} strictly exceeds $E_{\mathrm{eq}}$: directly if $t_1 = t^*$, while if $t_1 \ne t^*$ then $t_1^k F_{k-1,\ell}(t_1^{\ell-k}) + (1-t_1)^k F_{k,\ell-1}((1-t_1)^{\ell-k}) \ge a t_1^\ell + b(1-t_1)^\ell > a(t^*)^\ell + b(1-t^*)^\ell = E_{\mathrm{eq}}$ by uniqueness of $t^*$. For $F_{6,6}(\beta)$, we note carefully that balanced Tur\'an graphs do not in general minimize independent clique densities in $K_r$-free graphs \cite{DHMNS2013,PV2013}; rather than relying on any heuristic Tur\'an estimate, we directly certify in Theorem~\ref{thm:f57-f66} (\texttt{cert\_B6\_R6free.json}) that every red-$K_6$-free graphon satisfies $B_6(W) \ge 31957750/10^{12} \approx 3.1958 \times 10^{-5} > 1.643\, c_6^{(N=7)}$, and that $F_{6,6}(1/2)$ exceeds $\frac{1}{2} c_6^{(N=7)}$ by $+34.4\%$.
+\end{remark}
+
+We next establish the general common-neighborhood embedding lemma that justifies all neighborhood-injected constraints in Section~\ref{sec:results}.
+
+\begin{definition}[Common-Neighborhood Subgraph Densities]
+For integers $s \ge 1$ and $r \ge 2$, let $S_{s,r}^{(R)}$ denote the $(s+r)$-vertex graph formed by a red $s$-clique $K_s^{(R)}$ joined by all $sr$ red edges to an $r$-vertex set (with unconstrained edges inside the $r$-set), and let $K_s^{(R)} \bowtie_R K_r^{(B)}$ denote the $(s+r)$-vertex $2$-edge-colored graph formed by a red $K_s$ joined by all $sr$ red edges to a blue $K_r$. Their homomorphism densities in a graphon $W$ are
+\begin{align}
+  p\bigl(S_{s,r}^{(R)}; W\bigr) &:= \int_{[0,1]^s} \left(\prod_{1 \le a < b \le s} W(x_a, x_b)\right) \left(\int_0^1 \prod_{a=1}^s W(x_a, y)\, dy\right)^r d\mathbf{x}, \\
+  p\bigl(K_s^{(R)} \bowtie_R K_r^{(B)}; W\bigr) &:= \int_{[0,1]^s} \left(\prod_{1 \le a < b \le s} W(x_a, x_b)\right) \nonumber\\
+  &\qquad \times \int_{[0,1]^r} \left(\prod_{a=1}^s \prod_{i=1}^r W(x_a, y_i)\right) \left(\prod_{1 \le i < j \le r} \bigl(1 - W(y_i, y_j)\bigr)\right) d\mathbf{y}\, d\mathbf{x},
+\end{align}
+and analogously for their color-swapped counterparts $S_{s,r}^{(B)}$ and $K_s^{(B)} \bowtie_B K_r^{(R)}$ obtained by replacing $W \leftrightarrow 1 - W$.
+\end{definition}
+
+\begin{lemma}[General $s$-Vertex Common-Neighborhood Embedding Lemma]
+\label{lem:s-nbhd}
+For every graphon $W : [0,1]^2 \to [0,1]$, all integers $s \ge 1$, $r \ge 2$, and every $\alpha > 0$,
+\begin{align}
+  R_{s+r}(W) + \alpha\, p\bigl(K_s^{(R)} \bowtie_R K_r^{(B)}; W\bigr) &\ge F_{r,r}(\alpha)\, p\bigl(S_{s,r}^{(R)}; W\bigr), \label{eq:s-nbhd-red}\\
+  B_{s+r}(W) + \alpha\, p\bigl(K_s^{(B)} \bowtie_B K_r^{(R)}; W\bigr) &\ge F_{r,r}(\alpha)\, p\bigl(S_{s,r}^{(B)}; W\bigr). \label{eq:s-nbhd-blue}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For any $\mathbf{x} = (x_1, \dots, x_s) \in [0,1]^s$, let $d_R(\mathbf{x}) := \int_0^1 \prod_{a=1}^s W(x_a, y)\, dy$ be the common red-neighborhood measure of $\mathbf{x}$. Whenever $d_R(\mathbf{x}) > 0$, the normalized probability measure $\mu_{R,\mathbf{x}}(dy) := d_R(\mathbf{x})^{-1} \prod_{a=1}^s W(x_a, y)\, dy$ equips $([0,1], \mu_{R,\mathbf{x}}, W)$ with a probability-space graphon structure satisfying
+\[
+  R_r\bigl(N_R(\mathbf{x})\bigr) + \alpha\, B_r\bigl(N_R(\mathbf{x})\bigr) \ge F_{r,r}(\alpha).
+\]
+Multiplying by $d_R(\mathbf{x})^r \prod_{1 \le a < b \le s} W(x_a, x_b) \ge 0$ (which remains valid identically when $d_R(\mathbf{x}) = 0$) and integrating over $\mathbf{x} \in [0,1]^s$ via Fubini's theorem yields \eqref{eq:s-nbhd-red}, since the first term integrates to $R_{s+r}(W)$, the second to $\alpha\, p(K_s^{(R)} \bowtie_R K_r^{(B)}; W)$, and the right-hand side to $F_{r,r}(\alpha)\, p(S_{s,r}^{(R)}; W)$. Replacing $W$ by $1-W$ gives \eqref{eq:s-nbhd-blue}.
+\end{proof}
+
+Finally, we analyze a natural linear two-vertex four-part ansatz and show that it fails to bypass the $1/64$ symmetry factor of \eqref{eq:cm-sym}.
+
+\begin{proposition}[Limitation of a Linear Two-Vertex Four-Part Ansatz]
+\label{prop:2vertex}
+For an independently chosen pair $(x,y) \in [0,1]^2$, partition $[0,1]$ into $A = N_{RR}(x,y)$, $B = N_{RB}(x,y)$, $C = N_{BR}(x,y)$, $D = N_{BB}(x,y)$ with measures $a + b + c + d = 1$. Suppose nonnegative weights $(w_A, w_B, w_C, w_D)$ satisfy both the red moment inequality
+\begin{equation}
+  \label{eq:2v-moment}
+  \int_{[0,1]^2} \Bigl(w_A W(x,y) a^7 R_5(A) + w_B b^6 R_6(B) + w_C c^6 R_6(C) + w_D d^7 R_7(D)\Bigr)\, dx\, dy \le R_7(W)
+\end{equation}
+and the paired blue moment inequality (where $B_7(A)$ lies inside $A$, $B_6(B)$ extends to a blue $K_7$ via $y$, $B_6(C)$ via $x$, and $B_6(D)$ via $x$)
+\begin{equation}
+  \label{eq:2v-moment-blue}
+  \int_{[0,1]^2} \Bigl(w_A W(x,y) a^7 B_7(A) + w_B b^6 B_6(B) + w_C c^6 B_6(C) + w_D d^7 B_6(D)\Bigr)\, dx\, dy \le B_7(W)
+\end{equation}
+for all graphons $W$, so that adding \eqref{eq:2v-moment} and \eqref{eq:2v-moment-blue} bounds $R_7(W) + B_7(W)$ pointwise (when $W(x,y) = 1$) via $F_{5,7}$ on $A$, $c_6$ on $B,C$, and $F_{7,6} = F_{6,7}$ on $D$. Then necessarily $w_A \le 1$ and $w_B + w_C + w_D \le 1$, and for any such feasible weights,
+\begin{equation}
+  \min_{(a,b,c,d) \in \Delta_3} \Bigl( w_A a^7 F_{5,7}^{\mathrm{cert}} + (w_B b^6 + w_C c^6) c_6^{\mathrm{Pin}} + w_D d^7 F_{6,7}^{\mathrm{cert}} \Bigr) \le 1.314 \times 10^{-9} < 0.25 \times C_{89d}^{\mathrm{Thm.~\ref{thm:conditional}}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Testing \eqref{eq:2v-moment} on the constant all-red graphon $W \equiv 1$ (where $a \equiv 1$, $b = c = d \equiv 0$, $R_5(A) = R_7(W) = 1$) immediately gives $w_A \le 1$. Next, for $\varepsilon \in (0, 1)$, let $W_\varepsilon$ be the two-block graphon consisting of a red clique block $U$ of measure $\varepsilon$ ($W_\varepsilon = 1$ on $U \times U$) inside an all-blue sea $U^c$ of measure $1 - \varepsilon$ ($W_\varepsilon = 0$ elsewhere). Then $R_7(W_\varepsilon) = \varepsilon^7$. Whenever $x \in U$ and $y \in U^c$ (measure $\varepsilon(1-\varepsilon)$), $B = N_{RB}(x,y)$ equals $U$ (measure $b = \varepsilon$) with $R_6(B) = 1$, so $\int b^6 R_6(B)\, dx\, dy = (1-\varepsilon)\varepsilon^7$. By $(x,y)$-symmetry, $\int c^6 R_6(C)\, dx\, dy = (1-\varepsilon)\varepsilon^7$. Whenever $x, y \in U^c$ (measure $(1-\varepsilon)^2$), $D = N_{BB}(x,y)$ contains $U$ with $d^7 R_7(D) = \varepsilon^7$, so $\int d^7 R_7(D)\, dx\, dy = (1-\varepsilon)^2 \varepsilon^7$. Substituting into \eqref{eq:2v-moment}, dividing by $\varepsilon^7$, and letting $\varepsilon \to 0^+$ yields $w_B + w_C + w_D \le 1$.
+
+Now evaluate the objective at $(a,b,c,d) = (1/5, 9/50, 9/50, 11/25) \in \Delta_3$. Substituting our certified bounds $F_{5,7}^{\mathrm{cert}} = 14554831/10^{12}$, $F_{6,7}^{\mathrm{cert}} = 33887191/10^{14}$, and Pinho's six-clique input $c_6^{\mathrm{Pin}} = 8280981029/(2.5 \times 10^{14})$ gives
+\begin{align*}
+  a^7 F_{5,7}^{\mathrm{cert}} &= (1/5)^7 F_{5,7}^{\mathrm{cert}} < 1.864 \times 10^{-10}, \\
+  b^6 c_6^{\mathrm{Pin}} = c^6 c_6^{\mathrm{Pin}} &= (9/50)^6 c_6^{\mathrm{Pin}} < 1.127 \times 10^{-9}, \\
+  d^7 F_{6,7}^{\mathrm{cert}} &= (11/25)^7 F_{6,7}^{\mathrm{cert}} < 1.083 \times 10^{-9}.
+\end{align*}
+Since $w_A \le 1$ and $w_B + w_C + w_D \le 1$, the value at $(1/5, 9/50, 9/50, 11/25)$ is bounded above by $a^7 F_{5,7}^{\mathrm{cert}} + \max(b^6 c_6^{\mathrm{Pin}},\, d^7 F_{6,7}^{\mathrm{cert}}) < 1.864 \times 10^{-10} + 1.127 \times 10^{-9} < 1.314 \times 10^{-9}$.
+\end{proof}
+
+\section{\texorpdfstring{$N=7$}{N=7} Flag-Algebra Framework and Manifestly PSD Integer Certificates}
+\label{sec:flag}
+
+We use Razborov's flag-algebra calculus \cite{Razborov2007} at ambient size $N = 7$. Let $\mathcal{G}_7$ denote the set of all $1{,}044$ isomorphism classes of unlabeled $7$-vertex graphs (OEIS \texttt{A000088}(7)), canonically indexed by the lexicographically minimal $21$-bit upper-triangular adjacency mask over all $7! = 5{,}040$ vertex permutations. For each odd type size $t \in \{1, 3, 5\}$, let $k = (7+t)/2 \in \{4, 5, 6\}$ and $r = k - t \in \{3, 2, 1\}$. Across all unlabeled $t$-vertex types $\tau$, there are $1 + 4 + 34 = 39$ ordered-root blocks:
+\begin{itemize}
+  \item $t=1$, $k=4$: $1$ type, $n_f = 20$ rooted $4$-vertex flags (isomorphism classes of $3$ unlabeled vertices attached to $1$ labeled root), exact denominator $7!/(3!)^2 = 140$;
+  \item $t=3$, $k=5$: $4$ types, $n_f = 72$ rooted $5$-vertex flags each (exact count $\binom{8+1}{2} \times 2 = 72$ from choosing two unlabeled vertices' $3$-bit root neighborhoods plus their joining edge), exact denominator $7!/(2!)^2 = 1{,}260$;
+  \item $t=5$, $k=6$: $34$ types, $n_f = 32$ rooted $6$-vertex flags each ($2^5 = 32$ adjacency patterns of the single unlabeled vertex to the $5$ labeled roots), exact denominator $7!/(1!)^2 = 5{,}040$.
+\end{itemize}
+For each block $b = (t, \tau)$ and each $g \in \mathcal{G}_7$, let $A_{b,g} \in \QQ^{n_f \times n_f}$ be the exact symmetric flag-product averaging matrix, whose $(i, j)$ entry equals the fraction of ordered pairs $(\theta, (V_1, V_2))$ (where $\theta$ is an ordered $t$-tuple in $g$ inducing the labeled type $\tau$, and $(V_1, V_2)$ is a partition of $V(g) \setminus \theta$ into two $r$-sets) whose induced $k$-vertex flags $(\theta \cup V_1, \theta \cup V_2)$ have canonical IDs $(i, j)$ or $(j, i)$ (with factor $1/2$ off-diagonal so $\mathrm{Tr}(A_{b,g} Q_b) = \frac{1}{\mathrm{denom}_b}\sum_{i \le j} c_{b,g,i,j} (Q_b)_{i,j}$ where $c_{b,g,i,j} \in \ZZ_{\ge 0}$ counts unordered flag pairs).
+
+\paragraph{Manifestly PSD integer factorization.}
+Rather than rationalizing a floating-point SDP matrix $Q_b$ and performing an exact Cholesky/$\mathrm{LDL}^\top$ check afterward, we compute the eigendecomposition $Q_b = \sum_{s} w_s v_s v_s^\top$, retain all modes with $w_s > 10^{-13}$, form integer rows $R_b := \mathrm{round}(D \cdot \operatorname{diag}(\sqrt{w_s}) V^\top) \in \ZZ^{r_b \times n_f}$ with $D = 10^8$, and define
+\begin{equation}
+  \label{eq:manifest-psd}
+  Q_b^{\mathrm{exact}} := \frac{1}{D^2}\, R_b^\top R_b \in \QQ^{n_f \times n_f}.
+\end{equation}
+For every $v \in \RR^{n_f}$, $v^\top Q_b^{\mathrm{exact}} v = D^{-2}\|R_b v\|_2^2 \ge 0$ identically; PSD-ness is algebraic by construction.
+
+\begin{lemma}[Finite-to-Graphon Flag-Algebra Averaging]
+\label{lem:flag-bridge}
+Let $f : \mathcal{G}_7 \to \QQ$ be a linear combination of subgraph densities of order $\le 7$, let $Q_b^{\mathrm{exact}} = D^{-2} R_b^\top R_b$ ($b = 1,\dots,39$), and let $h_1, \dots, h_M : \mathcal{G}_7 \to \QQ$ satisfy $\sum_{g \in \mathcal{G}_7} p_g(W) h_r(g) \ge 0$ for every graphon $W$, with rational multipliers $\mu_r \ge 0$. If
+\begin{equation}
+  \label{eq:pointwise-cert}
+  f(g) - \sum_{b=1}^{39} \mathrm{Tr}\bigl(A_{b,g} Q_b^{\mathrm{exact}}\bigr) - \sum_{r=1}^M \mu_r h_r(g) \ge L \qquad \forall g \in \mathcal{G}_7,
+\end{equation}
+then $\sum_{g \in \mathcal{G}_7} p_g(W) f(g) \ge L$ for every graphon $W : [0,1]^2 \to [0,1]$ (and for every $2$-colored $K_n$, $\sum_{g \in \mathcal{G}_7} p_g^{\mathrm{ind}}(K_n) f(g) \ge L - O(1/n)$).
+\end{lemma}
+
+\begin{proof}
+For any graphon $W$ and any block $b = (t,\tau)$, let $\phi_{b,i}(\theta) \in [0,1]$ denote the conditional density of flag $i$ given an ordered $t$-tuple $\theta \in [0,1]^t$ inducing $\tau$. Because the $r$-tuples $V_1$ and $V_2$ in a $7$-tuple $(\theta, V_1, V_2)$ are integrated independently in $[0,1]^{7-t}$ given $\theta$, Fubini's theorem yields
+\[
+  \sum_{g \in \mathcal{G}_7} p_g(W) \mathrm{Tr}\bigl(A_{b,g} Q_b^{\mathrm{exact}}\bigr)
+  = \frac{1}{D^2} \int_{[0,1]^t} \mathbf{1}_{\theta \models \tau} \bigl\| R_b \phi_b(\theta) \bigr\|_2^2\, d\theta \ge 0.
+\]
+Multiplying \eqref{eq:pointwise-cert} by $p_g(W) \ge 0$, summing over $g \in \mathcal{G}_7$ using $\sum_g p_g(W) = 1$, and dropping the nonnegative SOS and $\mu_r h_r(W)$ terms gives $\sum_g p_g(W) f(g) \ge L$. For finite $2$-colored $K_n$, representing $K_n$ as its $n$-block step graphon $W_{K_n}$ matches induced $7$-vertex sampling without replacement up to the probability $\le \binom{7}{2}/n = 21/n$ of repeating a vertex, giving the $O(1/n)$ finite-graph discrepancy.
+\end{proof}
+
+\section{Main Certified Bounds on \texorpdfstring{$C_{89d} = c_7$}{C89d = c7}}
+\label{sec:results}
+
+We solve all ambient-seven SDPs with \texttt{csdp\_fast} to $10$-digit interior-point precision and rationalize the solutions via \eqref{eq:manifest-psd} at $D = 10^8$. Every inequality below is verified in exact arbitrary-precision integer arithmetic across all $1{,}044$ graphs.
+
+\begin{theorem}[\texorpdfstring{$N=7$ Exact-$\QQ$ Pareto Frontier of $F_{5,7}(\gamma)$, $F_{6,6}(\beta)$, and Asymmetric Base Bounds}{N=7 Exact-Q Pareto Frontier and Base Bounds}]
+\label{thm:f57-f66}
+The manifestly PSD integer certificates listed in Table~\ref{tab:cert-inventory} establish the exact lower bounds:
+\begin{align}
+  F_{5,7}(1/2) &\ge \frac{7301998}{10^{12}} \approx 7.301998 \times 10^{-6}, &
+  F_{5,7}(267/500) &\ge \frac{779767}{10^{11}} \approx 7.797670 \times 10^{-6}, \\
+  F_{5,7}(1)   &\ge \frac{14554831}{10^{12}} \approx 1.4554831 \times 10^{-5}, &
+  F_{5,7}(2)   &\ge \frac{26244875}{10^{12}} \approx 2.6244875 \times 10^{-5}, \\
+  c_6 = F_{6,6}(1) &\ge \frac{19450482}{10^{12}} \approx 1.9450482 \times 10^{-5}, &
+  \inf_W (B_6 + 100 R_6) &\ge \frac{31957750}{10^{12}} \approx 3.1957750 \times 10^{-5}, \\
+  F_{6,6}(7/20) &\ge \frac{10146520}{10^{12}} \approx 1.0146520 \times 10^{-5}, &
+  F_{6,6}(9/20) &\ge \frac{12180654}{10^{12}} \approx 1.2180654 \times 10^{-5}, \\
+  F_{6,6}(1/2) &\ge \frac{13070026}{10^{12}} \approx 1.3070026 \times 10^{-5}, &
+  F_{6,6}(3/5) &\ge \frac{14624261}{10^{12}} \approx 1.4624261 \times 10^{-5}, \\
+  F_{3,7}(1) &\ge \frac{58688379}{10^{10}} \approx 5.8688379 \times 10^{-3}, &
+  F_{4,7}(1) &\ge \frac{22502227}{10^{11}} \approx 2.2502227 \times 10^{-4}.
+\end{align}
+In particular, $F_{5,7}(1)$ improves R\"ohrig's $12{,}346$-graph bound $2.0131 \times 10^{-6}$ \cite{Roe89d} by a factor strictly exceeding $7.230\times$; every blue-$K_7$-free graphon satisfies $R_5(W) \ge 26244875/10^{12}$; every red-$K_6$-free graphon satisfies $B_6(W) \ge 31957750/10^{12} > 1.643\, c_6^{(N=7)}$; and $F_{6,6}(1/2)$ exceeds $\frac{1}{2} c_6^{(N=7)}$ by $+34.4\%$.
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_f57_pareto.pdf}
+  \caption{(a) Certified $N=7$ Pareto frontier $F_{5,7}(\gamma) = \inf(R_5 + \gamma B_7)$, showing the $7.23\times$ jump over \cite{Roe89d} at $\gamma=1$ and the sharp Ramsey--Tur\'an kink at $\gamma^* \approx 1.83$ saturating at the $B_7=0$ plateau $2.6245\times 10^{-5}$. (b) Certified $N=7$ asymmetric curve $F_{6,6}(\beta) = \inf(R_6 + \beta B_6)$ versus the linear relaxation $\beta c_6^{(N=7)}$, highlighting the $+34.4\%$ concave excess at $\beta=1/2$ that drives the $+15.3\%$ boost of Theorem~\ref{thm:self-contained}.}
+  \label{fig:f57-pareto}
+\end{figure}
+
+To convert Theorem~\ref{thm:f57-f66} into universal rational lower bounds over $t \in [0,1]$ without transcendental arithmetic or real-number axioms, we use the following elementary algebraic convexity lemma.
+
+\begin{lemma}[Exact Algebraic Convex Tangent-Line Inequality]
+\label{lem:tangent}
+For every integer $n \ge 1$ and all reals (or rationals) $u, u_0 \ge 0$,
+\begin{equation}
+  \label{eq:pow-tangent}
+  u^n \ge u_0^n + n u_0^{n-1} (u - u_0).
+\end{equation}
+Consequently, for any nonnegative coefficients $a_j, b_k \ge 0$, exponents $p_j, q_k \ge 2$, any interval $[t_{\mathrm{lo}}, t_{\mathrm{hi}}] \subseteq [0,1]$, and any tangent point $t_0 \in [0,1]$, the function $g(t) = \sum_j a_j t^{p_j} + \sum_k b_k (1-t)^{q_k}$ satisfies $g(t) \ge L(t) := g(t_0) + g'(t_0)(t - t_0)$ for all $t \in [0,1]$, and therefore
+\[
+  \inf_{t \in [t_{\mathrm{lo}}, t_{\mathrm{hi}}]} g(t) \ge \min\bigl(L(t_{\mathrm{lo}}),\, L(t_{\mathrm{hi}})\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By induction on $n \ge 1$: the base case $n=1$ is an identity, and the inductive step follows from the exact polynomial identity
+\[
+  u^{n+1} - u_0^{n+1} - (n+1) u_0^n (u - u_0)
+  = u\bigl(u^n - u_0^n - n u_0^{n-1}(u - u_0)\bigr) + n u_0^{n-1}(u - u_0)^2 \ge 0.
+\]
+Applying \eqref{eq:pow-tangent} term-by-term to $(t, t_0)$ and $(1-t, 1-t_0)$ yields $g(t) \ge L(t)$ for all $t \in [0,1]$; since $L$ is affine, its minimum on $[t_{\mathrm{lo}}, t_{\mathrm{hi}}]$ is achieved at the endpoints.
+\end{proof}
+
+\begin{theorem}[Improved Conditional Lower Bound on $F_{6,7}$ and $C_{89d}$]
+\label{thm:conditional}
+Assume Pinho's six-clique lower bound $c_6 \ge 8280981029/250000000000000$ \cite{Pin89c}. Combining with Theorem~\ref{thm:f57-f66} ($F_{5,7}(267/500) \ge 779767/10^{11}$ and $F_{5,7}(1) \ge 14554831/10^{12}$) inside Theorem~\ref{thm:exp-preserving} proves
+\begin{equation}
+  F_{6,7}(1) \ge \frac{33887191}{10^{14}} \approx 3.3887191 \times 10^{-7},
+  \qquad
+  C_{89d} = c_7 \ge \frac{52948735}{10^{16}} \approx 5.2948735 \times 10^{-9},
+\end{equation}
+improving R\"ohrig's bound $1.695565 \times 10^{-9}$ \cite{Roe89d} by a factor strictly exceeding $3.122\times$ (and improving the equal-exponent bound $52856803/10^{16}$ from $F_{5,7}(1)$ alone by $+0.17\%$).
+\end{theorem}
+
+\begin{proof}
+Let $s_0 = 267/500$, $a_0 = 779767/10^{11}$, $a_1 = 14554831/10^{12}$, and $b = 8280981029/(2.5 \times 10^{14}) = 33123924116/10^{15}$. By Theorem~\ref{thm:exp-preserving} \eqref{eq:f67-exp} and Lemma~\ref{lem:analytic}(3) (using $F_{6,6}(1-t) \ge (1-t) b$ on $[0,1]$):
+\begin{itemize}
+  \item On $[0, s_0]$: \eqref{eq:chord-left} gives $F_{5,7}(t) \ge (a_0 / s_0) t$, so $t^6 F_{5,7}(t) + (1-t)^6 F_{6,6}(1-t) \ge (a_0/s_0) t^7 + b(1-t)^7$. Applying Lemma~\ref{lem:tangent} at $t_0 = 267037537/500000000$ yields $L(0) > 3.388733 \times 10^{-7}$ and $L(s_0) > 3.388733 \times 10^{-7}$, both exceeding $33887191/10^{14}$.
+  \item On $[s_0, 1]$: \eqref{eq:chord-mid} gives $F_{5,7}(t) \ge c_0 + c_1 t$, where $c_1 = (a_1 - a_0)/(1 - s_0) > 0$ and $c_0 = a_0 - c_1 s_0 = (500 a_0 - 267 a_1)/233 > 0$, so the objective is bounded below by the convex trinomial $c_0 t^6 + c_1 t^7 + b(1-t)^7$. Applying Lemma~\ref{lem:tangent} at $t_0 = 534116501/10^9$ yields $L(s_0) > 3.388731 \times 10^{-7}$ and $L(1) > 3.38871919 \times 10^{-7} > 33887191/10^{14}$.
+\end{itemize}
+Thus $F_{6,7}(1) \ge 33887191/10^{14}$. Applying \eqref{eq:cm-sym} at $m=7$ gives $C_{89d} \ge F_{6,7}(1)/64 > 52948735/10^{16}$. (By comparison, the equal-exponent relaxation $a_1 t^7 + b (1-t)^7$ at $t_0 = 534210334/10^9$ certifies $F_{6,7} \ge 33828354/10^{14}$ and $C_{89d} \ge 52856803/10^{16}$.) All checks are machine-checked in \texttt{RamseyK7Cascade.lean}.
+\end{proof}
+
+\begin{theorem}[Self-Contained Ambient-Seven Lower Bound on $C_{89d}$]
+\label{thm:self-contained}
+Using exclusively our ambient-seven certificates from Theorem~\ref{thm:f57-f66} (with no external six-clique inputs), Theorem~\ref{thm:exp-preserving} implies
+\begin{equation}
+  F_{6,7}(1) \ge \frac{30260485}{10^{14}} \approx 3.0260485 \times 10^{-7},
+  \qquad
+  C_{89d} = c_7 \ge \frac{47282007}{10^{16}} \approx 4.7282007 \times 10^{-9}.
+\end{equation}
+This unconditionally beats R\"ohrig's bound \cite{Roe89d} by a factor strictly exceeding $2.788\times$, and strictly improves the equal-exponent H\"older bound $(F_{5,7}(1)^{-1/6} + (c_6^{(N=7)})^{-1/6})^{-6}/64 \approx 4.1006 \times 10^{-9}$ on the identical $N=7$ algebra by more than $+15.30\%$.
+\end{theorem}
+
+\begin{proof}
+Partitioning $[0,1]$ into five exact rational subintervals and applying Lemma~\ref{lem:analytic}(3) to $F_{6,6}(1-t)$ together with $F_{5,7}(t) \ge t L_{5,7}$ ($L_{5,7} = 14554831/10^{12}$) yields the piecewise convex lower envelope $E_{\mathrm{self}}(t) \le t^6 F_{5,7}(t) + (1-t)^6 F_{6,6}(1-t)$:
+\begin{itemize}
+  \item $I_1 = [0, 1/2]$ ($1-t \ge 1/2$): $L_{5,7} t^7 + L_{6,6}^{(1/2)} (1-t)^6$, tangent at $t_0 = 1/2$ ($\min \ge 3.179 \times 10^{-7}$);
+  \item $I_{2a} = [1/2, 267/500]$ ($1-t \le 1/2$): $L_{5,7} t^7 + 2 L_{6,6}^{(1/2)} (1-t)^7$, tangent at $t_0 = 524378394/10^9$ ($\min > 3.0260485 \times 10^{-7}$);
+  \item $I_{2b} = [267/500, 11/20]$ ($1-t \ge 9/20$): $L_{5,7} t^7 + L_{6,6}^{(9/20)} (1-t)^6$, tangent at $t_0 = 267/500$ ($\min \ge 3.049 \times 10^{-7}$);
+  \item $I_3 = [11/20, 13/20]$ ($1-t \ge 7/20$): $L_{5,7} t^7 + L_{6,6}^{(7/20)} (1-t)^6$, tangent at $t_0 = 11/20$ ($\min \ge 3.058 \times 10^{-7}$);
+  \item $I_4 = [13/20, 1]$ ($1-t \le 7/20$): $L_{5,7} t^7 + \frac{20}{7} L_{6,6}^{(7/20)} (1-t)^7$, tangent at $t_0 = 13/20$ ($\min \ge 7.321 \times 10^{-7}$).
+\end{itemize}
+Lemma~\ref{lem:tangent} on each subinterval proves $E_{\mathrm{self}}(t) \ge 30260485/10^{14}$ for all $t \in [0,1]$, and \eqref{eq:cm-sym} gives $C_{89d} \ge 47282007/10^{16}$. At $t_{\mathrm{eq}} = 51205/10^5$, the equal-exponent objective evaluates to $L_{5,7} t_{\mathrm{eq}}^7 + c_6^{(N=7)}(1-t_{\mathrm{eq}})^7 < 2.6244 \times 10^{-7}$, establishing the $> 15.30\%$ strict improvement.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/fig2_cascade_envelope.pdf}
+  \caption{Pointwise degree-partition lower envelopes for $F_{6,7}$ across $t = d_R(x) \in [0.35, 0.70]$, illustrating the conditional curve (sharpened to $3.3887 \times 10^{-7}$ via Theorem~\ref{thm:conditional}) and the $5$-interval self-contained exponent-preserving envelope of Theorem~\ref{thm:self-contained} ($3.0260 \times 10^{-7}$, $2.788\times$ \cite{Roe89d}, $+15.3\%$ above the dashed equal-exponent curve).}
+  \label{fig:cascade}
+\end{figure}
+
+\begin{theorem}[Direct Neighborhood-Injected $N=7$ Certificate for $F_{6,7}$]
+\label{thm:nbhd-direct}
+Applying Lemma~\ref{lem:s-nbhd} at $\alpha = 1$ to the single blue common-neighborhood pair $(s,r) = (1,6)$ yields the valid linear inequality on $\mathcal{G}_7$:
+\begin{equation}
+  \label{eq:single-nbhd-c6}
+  B_7 + p\bigl(K_1^{(B)} \bowtie_B K_6^{(R)}\bigr) - c_6\, p\bigl(S_{1,6}^{(B)}\bigr) \ge 0.
+\end{equation}
+Adjoining \eqref{eq:single-nbhd-c6} with Pinho's six-clique lower bound $c_6 = 8280981029/(2.5\times 10^{14})$ \cite{Pin89c} and rational multiplier $\mu = 9651100384 / 10^{10}$ to the $N=7$ flag-algebra SDP directly certifies
+\begin{equation}
+  F_{6,7}^{\mathrm{nbhd}}(1) \ge \frac{163194984}{10^{15}} \approx 1.63194984 \times 10^{-7} \qquad (> 1.503\times \text{ \cite{Roe89d}}),
+\end{equation}
+in \texttt{cert\_F67\_nbhd.json} (whereas unaugmented $N=7$ CSDP yields a numerical optimum of $0$, and adjoining the remaining $(s,r)$ pairs with $s+r \le 7$ leaves their dual multipliers zero; for $c_7$, the augmented $N=7$ SDP also remains numerically $0$).
+\end{theorem}
+
+\begin{proof}
+Inequality \eqref{eq:single-nbhd-c6} is the $(s,r) = (1,6)$, $\alpha = 1$ case of Lemma~\ref{lem:s-nbhd} \eqref{eq:s-nbhd-blue}. Exact zero-float evaluation of \eqref{eq:pointwise-cert} in \texttt{cert\_F67\_nbhd.json} across all $1{,}044$ graphs with $\mu = 9651100384/10^{10} > 0$ then certifies $F_{6,7}(1) \ge 163194984/10^{15}$ by Lemma~\ref{lem:flag-bridge}.
+\end{proof}
+
+\paragraph{Complete $N=7$ asymmetric Ramsey multiplicity spectrum.}
+To map the entire $3 \le k \le \ell \le 7$ landscape on the same $1{,}044$-graph algebra, we computed every pair $(k, \ell)$ with $3 \le k \le \ell \le 7$; the results are summarized in Table~\ref{tab:spectrum} and Figure~\ref{fig:spectrum}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete $N=7$ lower-bound matrix for $F_{k,\ell}(1) = \inf_W(R_k + B_\ell)$ ($3 \le k \le \ell \le 7$), alongside uniform random-coloring benchmarks $\min_{p \in [0,1]} (p^{\binom{k}{2}} + (1-p)^{\binom{\ell}{2}})$.}
+\label{tab:spectrum}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccc|cccc@{}}
+\toprule
+Pair $(k,\ell)$ & Certified $N=7$ LB & Random UB & Ratio & Pair $(k,\ell)$ & Certified $N=7$ LB & Random UB & Ratio \\
+\midrule
+$(3,3)$ & $2.50000 \times 10^{-1}$ & $2.500 \times 10^{-1}$ & $1.000$ & $(4,6)$ & $1.49575 \times 10^{-3}$ & $2.567 \times 10^{-3}$ & $0.583$ \\
+$(3,4)$ & $1.05014 \times 10^{-1}$ & $1.124 \times 10^{-1}$ & $0.934$ & $(4,7)$ & $\mathbf{2.25022 \times 10^{-4}}$ & $9.115 \times 10^{-4}$ & $0.247$ \\
+$(3,5)$ & $4.51803 \times 10^{-2}$ & $5.349 \times 10^{-2}$ & $0.845$ & $(5,5)$ & $1.46752 \times 10^{-3}$ & $1.953 \times 10^{-3}$ & $0.751$ \\
+$(3,6)$ & $1.83208 \times 10^{-2}$ & $2.625 \times 10^{-2}$ & $0.698$ & $(5,6)$ & $1.94748 \times 10^{-4}$ & $3.541 \times 10^{-4}$ & $0.550$ \\
+$(3,7)$ & $\mathbf{5.86884 \times 10^{-3}}$ & $1.310 \times 10^{-2}$ & $0.448$ & $(5,7)$ & $\mathbf{1.45548 \times 10^{-5}}$ & $1.016 \times 10^{-4}$ & $0.143$ \\
+$(4,4)$ & $2.91844 \times 10^{-2}$ & $3.125 \times 10^{-2}$ & $0.934$ & $(6,6)$ & $1.94505 \times 10^{-5}$ & $6.104 \times 10^{-5}$ & $0.319$ \\
+$(4,5)$ & $7.55373 \times 10^{-3}$ & $9.035 \times 10^{-3}$ & $0.836$ & $(6,7)$* & $\mathbf{3.02605 \times 10^{-7}}$ & $1.430 \times 10^{-5}$ & $0.021$ \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\footnotesize{*Self-contained $N=7$ exponent-preserving cascade (Theorem~\ref{thm:self-contained}); conditional on \cite{Pin89c}, $F_{6,7} \ge 3.38872 \times 10^{-7}$ (Theorem~\ref{thm:conditional}).}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_n7_spectrum_and_progress.pdf}
+  \caption{(a) Complete self-contained $N=7$ certified matrix $F_{k,\ell}$ ($3 \le k \le \ell \le 7$, log scale). (b) Historical progression of certified lower bounds on $C_{89d} = c_7$ alongside the current step-graphon upper bound \cite{Pinho2026UB}.}
+  \label{fig:spectrum}
+\end{figure}
+
+\section{Homogeneous Exponent-Preserving Cascade and Explicit Lower Bounds on \texorpdfstring{$c_8$}{c8}}
+\label{sec:c8}
+
+We now show that Theorem~\ref{thm:exp-preserving} simplifies the base step $k=3$ for every clique size $\ell \ge 4$, lifting our $N=7$ base column $(F_{3,7}, F_{4,7}, F_{5,7}, F_{6,7}, c_7)$ directly into explicit certified rational lower bounds on the eight-clique Ramsey multiplicity $c_8$.
+
+\begin{lemma}[Exact Small-Weight Base Frontier]
+\label{lem:f2-union}
+For every integer $\ell \ge 2$ and every $\gamma > 0$,
+\begin{equation}
+  F_{2,\ell}(\gamma) \ge \min\biggl(\gamma,\; \frac{1}{\binom{\ell}{2}}\biggr),
+\end{equation}
+and in particular $F_{2,\ell}(\gamma) = \gamma$ holds \emph{exactly} for all $\gamma \in \bigl[0, 1/\binom{\ell}{2}\bigr]$.
+\end{lemma}
+
+\begin{proof}
+For any graphon $W$ and any $x_1, \dots, x_\ell \in [0,1]$, the elementary inequality $1 - \prod_{1 \le i < j \le \ell} (1 - W(x_i, x_j)) \le \sum_{1 \le i < j \le \ell} W(x_i, x_j)$ holds pointwise since $W \in [0,1]$. Integrating over $[0,1]^\ell$ yields $1 - B_\ell(W) \le \binom{\ell}{2} R_2(W)$, so $B_\ell(W) \ge \max(0, 1 - \binom{\ell}{2} R_2(W))$. Writing $p = R_2(W) \in [0,1]$, the piecewise-linear function $p + \gamma \max(0, 1 - \binom{\ell}{2} p)$ attains its minimum on $[0,1]$ at one of its breakpoints $p = 0$ (value $\gamma$) or $p = 1/\binom{\ell}{2}$ (value $1/\binom{\ell}{2}$). Testing the empty graphon $W \equiv 0$ gives $F_{2,\ell}(\gamma) \le R_2(0) + \gamma B_\ell(0) = \gamma$, proving equality on $[0, 1/\binom{\ell}{2}]$.
+\end{proof}
+
+\begin{theorem}[Universal Homogeneous Exponent-Preserving Cascade]
+\label{thm:c8-cascade}
+Let $\ell \ge 4$ be an integer, and suppose $L_{3,\ell-1}, \dots, L_{\ell-1,\ell-1} > 0$ satisfy $F_{k,\ell-1}(1) \ge L_{k,\ell-1}$ for all $3 \le k \le \ell-1$. Define $L_{3,\ell}, \dots, L_{\ell-1,\ell}$ recursively by
+\begin{align}
+  L_{3,\ell} &:= \min\biggl( \Bigl(1 + L_{3,\ell-1}^{-1/(\ell-1)}\Bigr)^{-(\ell-1)},\; \binom{\ell}{2}^{-\ell/(\ell-3)} \biggr), \label{eq:hom-k3}\\
+  L_{k,\ell} &:= \Bigl( L_{k-1,\ell}^{-1/(\ell-1)} + L_{k,\ell-1}^{-1/(\ell-1)} \Bigr)^{-(\ell-1)} \qquad (4 \le k \le \ell-1). \label{eq:hom-step}
+\end{align}
+Then for every $k \in \{3, \dots, \ell-1\}$ and every $\gamma \in (0, 1]$,
+\begin{equation}
+  \label{eq:hom-claim}
+  F_{k,\ell}(\gamma) \ge \gamma L_{k,\ell}, \qquad \text{and hence} \qquad c_\ell = F_{\ell,\ell}(1) \ge \frac{1}{2^{\ell-1}}\, L_{\ell-1,\ell}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $k = 3, \dots, \ell-1$. For the base case $k = 3$, fix $\gamma \in (0, 1]$ and $t \in [0, 1]$. By Theorem~\ref{thm:exp-preserving}, Lemma~\ref{lem:f2-union}, and Lemma~\ref{lem:analytic}(3) (since $\gamma(1-t)^{\ell-3} \le 1$):
+\[
+  F_{3,\ell}(\gamma) \ge \inf_{t \in [0,1]} \biggl[ t^3 \min\Bigl(\gamma t^{\ell-3},\, \tfrac{1}{\binom{\ell}{2}}\Bigr) + \gamma (1-t)^\ell L_{3,\ell-1} \biggr].
+\]
+Split $t \in [0,1]$ into two cases:
+\begin{itemize}
+  \item If $\gamma t^{\ell-3} \le 1/\binom{\ell}{2}$, the bracket equals $\gamma \bigl(t^\ell + L_{3,\ell-1}(1-t)^\ell\bigr) \ge \gamma (1 + L_{3,\ell-1}^{-1/(\ell-1)})^{-(\ell-1)}$ by H\"older's inequality (or Lemma~\ref{lem:tangent}).
+  \item If $\gamma t^{\ell-3} > 1/\binom{\ell}{2}$, then since $\gamma \le 1$ we have $t > \binom{\ell}{2}^{-1/(\ell-3)}$, so the first term alone satisfies $t^3 / \binom{\ell}{2} > \binom{\ell}{2}^{-\ell/(\ell-3)} \ge \gamma \binom{\ell}{2}^{-\ell/(\ell-3)}$.
+\end{itemize}
+Thus $F_{3,\ell}(\gamma) \ge \gamma L_{3,\ell}$ for all $\gamma \in (0, 1]$. For the inductive step $k \ge 4$, assuming $F_{k-1,\ell}(u) \ge u L_{k-1,\ell}$ on $(0,1]$, Theorem~\ref{thm:exp-preserving} and Lemma~\ref{lem:analytic}(3) give
+\begin{align*}
+  F_{k,\ell}(\gamma)
+  &\ge \inf_{t \in [0,1]} \Bigl[ t^k \bigl(\gamma t^{\ell-k} L_{k-1,\ell}\bigr) + (1-t)^k \bigl(\gamma (1-t)^{\ell-k} L_{k,\ell-1}\bigr) \Bigr] \\
+  &= \gamma \inf_{t \in [0,1]} \bigl(L_{k-1,\ell} t^\ell + L_{k,\ell-1} (1-t)^\ell\bigr) = \gamma L_{k,\ell}.
+\end{align*}
+Setting $k = \ell-1$ and $\gamma = 1$ in \eqref{eq:cm-sym} yields $c_\ell \ge 2^{1-\ell} L_{\ell-1,\ell}$.
+\end{proof}
+
+\begin{remark}[Scope of the base-step improvement]
+In the equal-exponent recursion, seeding $k=3$ with $F_{2,\ell}(1)$ inserts $a = F_{2,\ell}(1) < 1$ directly into $(a^{-1/(\ell-1)} + L_{3,\ell-1}^{-1/(\ell-1)})^{-(\ell-1)}$ (for $\ell = 8$, $a = 1/28 \approx 0.0357$ from Lemma~\ref{lem:f2-union}, or $a \approx 0.1181$ from Bollob\'as's clique-density lower bound \cite{Bollobas1976}). Because Theorem~\ref{thm:exp-preserving} evaluates $F_{2,\ell}$ at the rescaled argument $\gamma t^{\ell-3} \le 1/\binom{\ell}{2}$ near the optimal $t^*$---where Lemma~\ref{lem:f2-union} is already exact ($F_{2,\ell}(u) = u$)---the effective coefficient of $t^\ell$ in \eqref{eq:hom-k3} becomes $1$ whenever $(1 + L_{3,\ell-1}^{-1/(\ell-1)})^{-(\ell-1)} \le \binom{\ell}{2}^{-\ell/(\ell-3)}$. Thus no sharper edge-clique density theorem can improve the first branch of \eqref{eq:hom-k3}. For $k \ge 4$, the inductive step \eqref{eq:hom-step} coincides with the equal-exponent H\"older formula, propagating this $k=3$ improvement cleanly up to $c_\ell$.
+\end{remark}
+
+\begin{corollary}[Certified Exact-$\QQ$ and Lean-4 Lower Bounds on $c_8$]
+\label{cor:c8}
+Seeding Theorem~\ref{thm:c8-cascade} at $\ell = 8$ with our certified $N=7$ bounds $L_{3,7} = 58688379/10^{10}$, $L_{4,7} = 22502227/10^{11}$, $L_{5,7} = 14554831/10^{12}$ (Theorem~\ref{thm:f57-f66}) together with either Theorem~\ref{thm:conditional} (conditional on \cite{Pin89c}) or Theorem~\ref{thm:self-contained} (self-contained) proves:
+\begin{align}
+  c_8 &\ge \frac{12317685}{10^{20}} \approx 1.2317685 \times 10^{-13} \qquad (\text{conditional on \cite{Pin89c}}), \\
+  c_8 &\ge \frac{11407852}{10^{20}} \approx 1.1407852 \times 10^{-13} \qquad (\text{self-contained from } N=7).
+\end{align}
+\end{corollary}
+
+\begin{proof}
+For $\ell = 8$, $\binom{8}{2} = 28$. The exact integer inequality $(37736739)^5 \cdot 28^8 < (10^{11})^5$ (checked in \texttt{f38\_union\_cutoff\_nonbinding}) verifies $L_{3,8}^{\mathrm{cert}} := 37736739/10^{11} < 28^{-8/5}$, so the second branch of \eqref{eq:hom-k3} never binds. Applying Lemma~\ref{lem:tangent} at $n = 8$ sequentially for $k = 3, 4, 5, 6, 7$ using the exact rational tangent points in Table~\ref{tab:c8-cascade} certifies every bound in Table~\ref{tab:c8-cascade}, and \eqref{eq:cm-sym} at $m = 8$ ($t^8 + (1-t)^8 \ge 1/128$, Lean theorem \texttt{sym\_pow8\_ge\_inv128}) yields both $c_8$ bounds. For context, de Caen's Tur\'an-covering bound from $R(8,8) \le 1870$ \cite{Rad2026} gives $1/\binom{1869}{7} \approx 6.3981 \times 10^{-20}$ (ratio $> 1.925 \times 10^6\times$ and $> 1.783 \times 10^6\times$, checked in \texttt{c8\_certified\_bounds\_and\_sanity}), while the stronger Bollob\'as-seeded equal-exponent baseline ($F_{2,8}^{\mathrm{Boll}}(1) \approx 0.118144$) yields $1.1458 \times 10^{-13}$ conditional and $1.0632 \times 10^{-13}$ self-contained, which Corollary~\ref{cor:c8} improves by $+7.5\%$ and $+7.3\%$ respectively.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Step-by-step exact-$\QQ$ homogeneous exponent-preserving cascade for $c_8$ (Corollary~\ref{cor:c8}) compared against the Bollob\'as-seeded equal-exponent baseline ($F_{2,8}^{\mathrm{Boll}}(1) \approx 0.118144$ \cite{Bollobas1976}). Every step is certified by Lemma~\ref{lem:tangent} ($n=8$) in \texttt{verify\_zero\_float.py} and \texttt{RamseyK7Cascade.lean}.}
+\label{tab:c8-cascade}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Quantity & Bollob\'as Eq.-Exp. & Exact Tangent Point $t_0$ & Certified Exp.-Pres.\ Bound & Gain \\
+\midrule
+$F_{3,8}(1)$ & $1.75345 \times 10^{-4}$ & $162157241 / 5 \cdot 10^8$ & $37736739 / 10^{11} \approx 3.77367 \times 10^{-4}$ & $2.152\times$ \\
+$F_{4,8}(1)$ & $1.54969 \times 10^{-6}$ & $96308679 / 2 \cdot 10^8$ & $22657519 / 10^{13} \approx 2.26575 \times 10^{-6}$ & $1.462\times$ \\
+$F_{5,8}(1)$ & $3.39370 \times 10^{-8}$ & $566041039 / 10^9$ & $42184002 / 10^{15} \approx 4.21840 \times 10^{-8}$ & $1.243\times$ \\
+$F_{6,8}(1)$ (cond.) & $7.61986 \times 10^{-10}$ & $573869027 / 10^9$ & $86464386 / 10^{17} \approx 8.64644 \times 10^{-10}$ & $1.135\times$ \\
+$F_{7,8}(1)$ (cond.) & $1.46661 \times 10^{-11}$ & $564361537 / 10^9$ & $15766637 / 10^{18} \approx 1.57666 \times 10^{-11}$ & $1.075\times$ \\
+$c_8$ (cond.) & $1.14579 \times 10^{-13}$ & $1/2$ (\eqref{eq:cm-sym}) & $\mathbf{12317685 / 10^{20} \approx 1.23177 \times 10^{-13}}$ & $1.075\times$ \\
+\midrule
+$F_{6,8}(1)$ (self) & $7.27093 \times 10^{-10}$ & $284954983 / 5 \cdot 10^8$ & $82374262 / 10^{17} \approx 8.23743 \times 10^{-10}$ & $1.133\times$ \\
+$F_{7,8}(1)$ (self) & $1.36091 \times 10^{-11}$ & $11241731 / 2 \cdot 10^7$ & $14602051 / 10^{18} \approx 1.46021 \times 10^{-11}$ & $1.073\times$ \\
+$c_8$ (self) & $1.06321 \times 10^{-13}$ & $1/2$ (\eqref{eq:cm-sym}) & $\mathbf{11407852 / 10^{20} \approx 1.14079 \times 10^{-13}}$ & $1.073\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification Architecture, Certificate Inventory, and Formal Scope}
+\label{sec:verification}
+
+To ensure end-to-end reproducibility and audit transparency, we separate the verification into four mutually reinforcing layers and publish the complete exact certificate manifest directly in Table~\ref{tab:cert-inventory}:
+\begin{enumerate}
+  \item \textbf{From-scratch $N=7$ table builder} (\nolinkurl{src/n7_table_builder.c}): Compiles cleanly under \texttt{gcc -O3 -Wall -Wextra} with zero warnings, enumerates all $1{,}044$ unlabeled $7$-vertex graphs by exhaustive $7!=5{,}040$ canonicalization (verified against OEIS \texttt{A000088}(7) and complement involution), writes exact integer subgraph counts \nolinkurl{data/n7_ramsey_dens.tsv}, and builds all $39$ flag-product tables \nolinkurl{data/n7_flag_tables.txt} ($199{,}346$ sparse nonzero entries) in $< 2$\,s.
+  \item \textbf{AST-pure zero-float verifier} (\nolinkurl{src/verify_zero_float.py}): Pure Python~3 standard library (\nolinkurl{fractions.Fraction}, arbitrary-precision \texttt{int}) verified by an internal AST audit to contain zero float literals, zero \texttt{float()} calls, and zero numerical-array imports. It verifies exact block normalizations on $K_7$ and $\overline{K_7}$, reconstructs exact integer $Q_b^{\mathrm{exact}} = R_b^\top R_b$ across all $13$ JSON certificates ($3.4$\,MB total), checks \eqref{eq:pointwise-cert} on all $1{,}044$ graphs, verifies every rational tangent-line bound for Theorems~\ref{thm:conditional}, \ref{thm:self-contained}, and Corollary~\ref{cor:c8} in exact $\QQ$, outputs \nolinkurl{PASS_ZERO_FLOAT}, and writes \nolinkurl{certificates/verification_manifest.json} with full SHA-256 digests.
+  \item \textbf{Independent $80$-digit rank-$1$ replicator \& adversarial suite} (\nolinkurl{src/independent_replicator.py}, \nolinkurl{tests/test_adversarial.py}): Independently replays all $13$ certificates in explicit rank-$1$ quadratic-form summation $\sum_k v_k^\top A_{b,g} v_k$ (without forming $Q_b$) in $80$-digit \texttt{Decimal} arithmetic, reproduces \cite{Roe89d} to $14$ digits, checks complement involution symmetry across all $1{,}044$ graphs, and confirms that all five planted tamper attacks (inflating \nolinkurl{cert_num} by $+1$, corrupting an entry of $R_b$, injecting a float entry, setting a negative multiplier $\mu_r$, and dropping a block) are rejected (\texttt{11 passed}, \texttt{pytest -v -W error}).
+  \item \textbf{Standalone \texttt{Init}-only Lean~4.36.0 formalization} (\texttt{\small lean/\allowbreak RamseyK7Cascade.lean}): Compiles cleanly with zero Mathlib, zero \texttt{\small sorryAx}, and zero \texttt{\small Lean.ofReduceBool} under \texttt{\small lean} with \texttt{\small -DwarningAsError=true}. It kernel-checks \texttt{\small sosEval\_\allowbreak nonneg}, \texttt{\small flag\_\allowbreak algebra\_\allowbreak averaging\_\allowbreak bridge}, the universal inductive tangent-line inequality \texttt{\small pow\_\allowbreak tangent\_\allowbreak nonneg} for all $n \ge 1$, \texttt{\small sym\_\allowbreak pow7\_\allowbreak ge\_\allowbreak inv64}, \texttt{\small sym\_\allowbreak pow8\_\allowbreak ge\_\allowbreak inv128}, Theorem~\ref{thm:conditional} (\texttt{\small f67\_\allowbreak conditional\_\allowbreak world\_\allowbreak record}, \texttt{\small c89d\_\allowbreak conditional\_\allowbreak world\_\allowbreak record}), Theorem~\ref{thm:self-contained} (\texttt{\small f67\_\allowbreak self\_\allowbreak contained\_\allowbreak exponent\_\allowbreak preserving}, \texttt{\small c89d\_\allowbreak self\_\allowbreak contained\_\allowbreak world\_\allowbreak record}), Corollary~\ref{cor:c8} (\texttt{\small f38\_\allowbreak homogeneous\_\allowbreak exp\_\allowbreak preserving} through \texttt{\small c8\_\allowbreak certified\_\allowbreak bounds\_\allowbreak and\_\allowbreak sanity}), and all benchmark ratios. Every cascade and arithmetic theorem uses at most \texttt{\small [propext, Quot.sound]} (zero \texttt{\small Classical.choice}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete exact-$\QQ$ inventory of all $13$ manifestly PSD integer certificates ($D = 10^8$, $N=7$, $1{,}044$ graphs, $39$ blocks) in \texttt{certificates/}. Each JSON file is independently verified by both \texttt{verify\_zero\_float.py} and \texttt{independent\_replicator.py}.}
+\label{tab:cert-inventory}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccrc@{}}
+\toprule
+Certificate & Objective & Exact Certified Rational & Decimal LB & $\sum r_b$ & Size & SHA-256 (12) \\
+\midrule
+\texttt{F57\_g1}    & $R_5 + B_7$ & $95516079721 / (6.5625\times 10^{15})$ & $1.4554831\times 10^{-5}$ & $1396$ & $298.7$\,KB & \texttt{a0d639b7b4f6} \\
+\texttt{F57\_g05}   & $R_5 + \tfrac{1}{2} B_7$ & $383354927807 / (5.25\times 10^{16})$ & $7.3019986\times 10^{-6}$ & $1395$ & $256.6$\,KB & \texttt{3cd11fec92da} \\
+\texttt{F57\_g0534} & $R_5 + \tfrac{267}{500} B_7$ & $545836919703 / (7\times 10^{16})$ & $7.7976703\times 10^{-6}$ & $1395$ & $256.6$\,KB & \texttt{28eb7ba40aa2} \\
+\texttt{F57\_g2}    & $R_5 + 2 B_7$ & $131224379869 / (5\times 10^{15})$ & $2.6244876\times 10^{-5}$ & $1394$ & $268.0$\,KB & \texttt{b2947b1d502a} \\
+\texttt{c6\_n7}     & $R_6 + B_6$ & $340383439829 / (1.75\times 10^{16})$ & $1.9450482\times 10^{-5}$ & $1394$ & $246.1$\,KB & \texttt{47a66260f921} \\
+\texttt{F66\_b035}  & $R_6 + \tfrac{7}{20} B_6$ & $12683151161 / (1.25\times 10^{15})$ & $1.0146521\times 10^{-5}$ & $1395$ & $252.6$\,KB & \texttt{35396ebaac2d} \\
+\texttt{F66\_b045}  & $R_6 + \tfrac{9}{20} B_6$ & $26645181841 / (2.1875\times 10^{15})$ & $1.2180655\times 10^{-5}$ & $1393$ & $247.6$\,KB & \texttt{49593a3e20d2} \\
+\texttt{F66\_b050}  & $R_6 + \tfrac{1}{2} B_6$ & $65350132549 / (5\times 10^{15})$ & $1.3070027\times 10^{-5}$ & $1389$ & $236.4$\,KB & \texttt{fbdd41e131ef} \\
+\texttt{F66\_b060}  & $R_6 + \tfrac{3}{5} B_6$ & $153554742317 / (1.05\times 10^{16})$ & $1.4624261\times 10^{-5}$ & $1389$ & $231.5$\,KB & \texttt{fd954efeb4f8} \\
+\texttt{B6\_R6free} & $B_6 + 100 R_6$ & $319577506499 / 10^{16}$ & $3.1957751\times 10^{-5}$ & $1395$ & $272.0$\,KB & \texttt{72b3af7e34fb} \\
+\texttt{F37}        & $R_3 + B_7$ & $8216373187484157 / (1.4\times 10^{18})$ & $5.8688380\times 10^{-3}$ & $1396$ & $347.9$\,KB & \texttt{14f66a99f332} \\
+\texttt{F47}        & $R_4 + B_7$ & $281277845043 / (1.25\times 10^{15})$ & $2.2502228\times 10^{-4}$ & $1396$ & $319.2$\,KB & \texttt{c1fc890785e6} \\
+\texttt{F67\_nbhd}  & $R_6 + B_7$ (nbhd) & $89247256925894223 / (5.46875\times 10^{23})$ & $1.6319498\times 10^{-7}$ & $1353$ & $203.8$\,KB & \texttt{99f9541bcdbf} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Explicit Verification Boundary]
+The finite check of \eqref{eq:pointwise-cert} across all $1{,}044$ graphs $\times$ $39$ blocks ($199{,}346$ sparse nonzero flag-product entries per certificate) is verified by our two independent zero-float and $80$-digit rank-$1$ verifiers rather than replayed inside the Lean kernel, whereas SOS positivity, the finite-graph averaging bridge, universal tangent-line convexity, and the complete deduction from the certified rational constants to $F_{6,7}$, $C_{89d} = c_7$, and $c_8$ are kernel-checked in Lean~4.36.0. Moreover, Theorem~\ref{thm:conditional} and the conditional branch of Corollary~\ref{cor:c8} inherit Pinho's independently replayed six-clique bound \cite{Pin89c}, whereas Theorem~\ref{thm:self-contained} ($C_{89d} \ge 4.7282007 \times 10^{-9}$, $2.788\times$ \cite{Roe89d}) and the self-contained branch of Corollary~\ref{cor:c8} ($c_8 \ge 1.1407852 \times 10^{-13}$, $1.783 \times 10^6\times$ de Caen) are completely self-contained within our repository.
+\end{remark}
+
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+
+Our results narrow the lower-bound chasm on $C_{89d}$ by a factor of $3.123\times$ while shrinking the ambient certificate size by $12\times$ ($1{,}044$ vs.\ $12{,}346$ graphs), and lift $c_8$ by nearly two million times over de Caen's bound. Still, gaps of roughly $119\times$ for $K_7$ and $6 \times 10^4\times$ for $K_8$ remain against known upper bounds. We also implemented the full ambient-eight flag-algebra builder ($12{,}346$ graphs, $170$ blocks across $t \in \{0,2,4,6\}$, $10.31 \times 10^6$ nonzeros, $747{,}474$ PSD rows) and its exact $\mathrm{Aut}(\tau)$-orbit-compressed reduction ($185{,}808$ PSD rows, $4.0\times$ reduction). First-order conic ADMM (\texttt{SCS 3.3.2}) numerically recovered the Goodman benchmark $c_3 \approx 0.249988$ at $N=8$ (confirming the table normalizations in floating point), but stalls near residual $10^{-4}$ on $F_{5,7}$, $F_{6,7}$, and $c_7$ where optimal values lie in $[10^{-8}, 10^{-4}]$. This highlights three concrete open problems:
+\begin{enumerate}
+  \item \textbf{High-precision interior-point $N=8$ SDP for $F_{5,7}$ and $F_{6,7}$:} Solving our orbit-compressed $N=8$ algebra with a high-precision parallel interior-point solver (e.g.\ \texttt{MOSEK}, \texttt{Clarabel}, or symmetry-block-diagonalized \texttt{CSDP}) gives $B_7$ one full extra vertex ($N - 7 = 1$), mirroring the jump of $c_6$ at $N=7$ and potentially lifting $F_{6,7}$ directly above $10^{-6}$ (hence $C_{89d} \ge 2 \times 10^{-8}$ and $c_8 \ge 10^{-12}$).
+  \item \textbf{Asymmetric $N=8$ curve $F_{6,6}(\beta)$:} Certifying $F_{6,6}(\beta)$ for $\beta \in [0.4, 0.6]$ at ambient $N=8$ (extending \cite{Pin89c} beyond $\beta = 1$) would immediately unlock the $+15\%$ exponent-preserving concavity boost of Theorem~\ref{thm:exp-preserving} on top of the conditional $N=8$ six-clique record.
+  \item \textbf{Tighter degree-variance coupling:} Equality holds in Lemma~\ref{lem:clique-moment} on $0/1$-valued graphons in which vertices of each red $m$-clique share identical neighborhoods (such as disjoint unions of cliques), whereas extremal Ramsey-multiplicity graphons are nearly regular ($t(x) \approx 1/2$). Coupling degree variance $\mathrm{Var}(t(x))$ directly with $N=7$ or $N=8$ flag-algebra slacks could further sharpen the transition from $F_{m-1,m}$ to $c_m$.
+\end{enumerate}
+
+\section*{Data and Code Availability}
+All source code, table builders, exact integer SOS certificates, verification manifests, adversarial tests, figures, and Lean~4.36.0 proofs are archived under the MIT license at \url{https://github.com/lluiseriksson/ramsey-k7-flag-cascade}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bollobas1976}
+B.~Bollob\'as, \emph{Relations between sets of complete subgraphs}, Proc.\ Fifth British Combinatorial Conf.\ (Aberdeen, 1975), Congressus Numerantium XV (1976), 79--84.
+
+\bibitem{Conlon2012}
+D.~Conlon, \emph{On the Ramsey multiplicity of complete graphs}, Combinatorica \textbf{32} (2012), 171--186.
+
+\bibitem{DHMNS2013}
+S.~Das, H.~Huang, J.~Ma, H.~Naves, and B.~Sudakov, \emph{A problem of Erd\H{o}s on the minimum number of $k$-cliques}, J.\ Combin.\ Theory Ser.\ B \textbf{103} (2013), 344--373.
+
+\bibitem{deCaen1983}
+D.~de~Caen, \emph{Extension of a theorem of Moon and Moser on complete subgraphs}, Ars Combinatoria \textbf{16} (1983), 5--10.
+
+\bibitem{Dem2026}
+A.~Demirbas, \emph{Step graphon for the Ramsey multiplicity of $K_7$}, \url{https://github.com/factory-ahmet-demirbas/ramsey-multiplicity-k7-certificate}, Nov.\ 2026.
+
+\bibitem{DFL2012}
+A.~Deza, F.~Franek, and M.~J.~Liu, \emph{On a conjecture of Erd\H{o}s for multiplicities of cliques}, J.\ Discrete Algorithms \textbf{17} (2012), 9--14.
+
+\bibitem{Erdos1962}
+P.~Erd\H{o}s, \emph{On the number of complete subgraphs contained in certain graphs}, Magyar Tud.\ Akad.\ Mat.\ Kutat\'o Int.\ K\"ozl.\ \textbf{7} (1962), 459--464.
+
+\bibitem{ES1935}
+P.~Erd\H{o}s and G.~Szekeres, \emph{A combinatorial problem in geometry}, Compositio Math.\ \textbf{2} (1935), 463--470.
+
+\bibitem{Franek2002}
+F.~Franek, \emph{On Erd\H{o}s's conjecture on multiplicities of complete subgraphs: lower upper bound for cliques of size $6$}, Combinatorica \textbf{22} (2002), 451--454.
+
+\bibitem{Goodman1959}
+A.~W.~Goodman, \emph{On sets of acquaintances and strangers at any party}, Amer.\ Math.\ Monthly \textbf{66} (1959), 778--783.
+
+\bibitem{JST1996}
+C.~Jagger, P.~\v{S}\v{t}ov\'i\v{c}ek, and A.~Thomason, \emph{Multiplicities of subgraphs}, Combinatorica \textbf{16} (1996), 123--141.
+
+\bibitem{Lovasz2012}
+L.~Lov\'asz, \emph{Large Networks and Graph Limits}, AMS Colloquium Publications \textbf{60}, Providence, RI, 2012.
+
+\bibitem{PPSS2024}
+O.~Parczyk, S.~Pokutta, C.~Spiegel, and T.~Szab\'o, \emph{New Ramsey multiplicity bounds and search heuristics}, Found.\ Comput.\ Math.\ \textbf{24} (2024), 1--28.
+
+\bibitem{PV2013}
+O.~Pikhurko and E.~R.~Vaughan, \emph{Minimum number of $k$-cliques in graphs with bounded independence number}, Combin.\ Probab.\ Comput.\ \textbf{22} (2013), 910--934.
+
+\bibitem{Pin89c}
+R.~Pinho, \emph{Conditional-square certificates for Ramsey multiplicity, six-clique certificate (round 3)}, \url{https://github.com/rpinho/math-certificates/tree/main/c89c/round3}, Dec.\ 2026 (independently replayed by A.~Canli).
+
+\bibitem{Pinho2026UB}
+R.~Pinho, \emph{A fractional refinement of Van Horn's switching for the Ramsey multiplicity of $K_7$}, \url{https://github.com/rpinho/math-certificates/tree/main/c89d/round2}, Dec.\ 2026.
+
+\bibitem{Rad2026}
+S.~P.~Radziszowski, \emph{Small Ramsey numbers}, Electron.\ J.\ Combin., Dynamic Survey DS1, rev.\ 18, Apr.\ 2026.
+
+\bibitem{Razborov2007}
+A.~A.~Razborov, \emph{Flag algebras}, J.\ Symbolic Logic \textbf{72} (2007), 1239--1282.
+
+\bibitem{Roe89d}
+A.~R\"ohrig, \emph{A lower bound for the Ramsey multiplicity of the seven-clique}, \url{https://github.com/AndreRoehrig/optimization-constants-certificates/tree/main/c89d}, Dec.\ 2026 (merged as PR \#618 in \cite{TaoOpt}).
+
+\bibitem{TaoOpt}
+T.~Tao et al., \emph{Optimization Problems}, \url{https://github.com/teorth/optimizationproblems}, constant $C_{89d}$ (Ramsey multiplicity of $K_7$), accessed Dec.\ 11, 2026.
+
+\bibitem{Thomason1989}
+A.~Thomason, \emph{A disproof of a conjecture of Erd\H{o}s in Ramsey theory}, J.\ London Math.\ Soc.\ \textbf{39} (1989), 246--255.
+
+\bibitem{VH2026b}
+R.~Van~Horn, \emph{Switching constructions for Ramsey multiplicity of $K_7$}, in \cite{TaoOpt}, Dec.\ 2026.
+
+\end{thebibliography}
+
+\end{document}

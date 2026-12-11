@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these certificates, proofs, or verifiers, please cite this work."
+type: software
+title: "Sharp N=7 Flag-Algebra Certificates and an Exponent-Preserving Neighborhood Cascade for the Ramsey Multiplicities of K_7 and K_8"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    email: "editor@airr.science"
+    affiliation: "Independent Researcher, Ostersund, Sweden"
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/ramsey-k7-flag-cascade"
+keywords:
+  - "Ramsey multiplicity"
+  - "flag algebras"
+  - "sum-of-squares certificates"
+  - "extremal combinatorics"
+  - "Lean 4"
